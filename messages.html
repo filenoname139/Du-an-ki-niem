@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Lời Nhắn — Lớp 9/3</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Quicksand:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="color.css">
+    <style>
+        /* ── PAGE HEADER ─────────────────────────────────────────── */
+        .page-header {
+            text-align: center;
+            padding: 80px 20px 32px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 99px;
+            padding: 6px 16px;
+            margin-bottom: 28px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .page-icon {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: clamp(28px, 6vw, 42px);
+            font-weight: 800;
+            color: #fff;
+            margin: 0 0 8px;
+        }
+
+        .page-title span {
+            color: #ec4899;
+        }
+
+        .page-sub {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ── MAIN WRAP ───────────────────────────────────────────── */
+        .msg-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ── PINNED (static) ─────────────────────────────────────── */
+        .pinned-label {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+            margin-bottom: 14px;
+        }
+
+        /* ── MESSAGES GRID ───────────────────────────────────────── */
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        /* reuse existing .msg-card styles from color.css */
+
+        /* ── ADD FORM ────────────────────────────────────────────── */
+        .add-msg-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 24px;
+            padding: 28px;
+            max-width: 560px;
+            margin: 0 auto 48px;
+        }
+
+        .add-msg-card h3 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 18px;
+            color: #fff;
+        }
+
+        .form-row-m {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .form-row-m {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-input-m {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 14px;
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input-m:focus {
+            border-color: #ec4899;
+        }
+
+        .form-input-m::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-textarea-m {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 12px 14px;
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            outline: none;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .form-textarea-m:focus {
+            border-color: #ec4899;
+        }
+
+        .form-textarea-m::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* emoji picker — reuse emoji-btn from color.css, or define here */
+        .emoji-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .ep-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, border-color 0.15s, transform 0.15s;
+        }
+
+        .ep-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: scale(1.1);
+        }
+
+        .ep-btn.active {
+            background: rgba(236, 72, 153, 0.2);
+            border-color: #ec4899;
+            transform: scale(1.1);
+        }
+
+        .send-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #be185d, #ec4899);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 13px;
+            font-family: 'Baloo 2', cursive;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .send-btn:hover {
+            opacity: 0.9;
+        }
+
+        .send-btn:active {
+            transform: scale(0.98);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* ── DYNAMIC MESSAGE CARD ────────────────────────────────── */
+        .msg-card-dyn {
+            animation: slideUp 0.35s ease both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* empty state */
+        .msg-empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 40px;
+            font-family: 'Quicksand', sans-serif;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+
+        /* ── SECTION DIVIDER ─────────────────────────────────────── */
+        .section-sep {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+            margin: 8px 0 14px;
+        }
+
+        /* ── TOAST ───────────────────────────────────────────────── */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(30, 10, 40, 0.95);
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 99px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Trang chủ</a>
+        <a href="album.html">📷 Album</a>
+        <a href="messages.html" class="active">💌 Lời nhắn</a>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <a href="index.html" class="back-btn">← Quay về trang chủ</a>
+        <div class="page-icon">💌</div>
+        <h1 class="page-title">Lời <span>Nhắn</span></h1>
+        <p class="page-sub">Nhắn gửi đến bạn bè và thầy cô — Lớp 9/3 • 2022 – 2026</p>
+    </div>
+
+    <div class="msg-wrap">
+
+        <!-- FORM -->
+        <div class="add-msg-card">
+            <h3>✍️ Gửi lời nhắn của bạn</h3>
+            <div class="form-row-m">
+                <input class="form-input-m" id="msg-name" type="text" placeholder="Tên của bạn..." maxlength="30" />
+                <input class="form-input-m" id="msg-role" type="text" placeholder="VD: Bạn thân, Lớp trưởng..."
+                    maxlength="25" />
+            </div>
+            <p
+                style="font-size:13px;color:rgba(255,255,255,0.45);font-family:'Quicksand',sans-serif;font-weight:600;margin:0 0 8px">
+                Chọn avatar:</p>
+            <div class="emoji-row" id="emoji-row">
+                <button class="ep-btn active" data-emoji="🌸" onclick="pickEmoji(this)">🌸</button>
+                <button class="ep-btn" data-emoji="⭐" onclick="pickEmoji(this)">⭐</button>
+                <button class="ep-btn" data-emoji="🎵" onclick="pickEmoji(this)">🎵</button>
+                <button class="ep-btn" data-emoji="🦋" onclick="pickEmoji(this)">🦋</button>
+                <button class="ep-btn" data-emoji="🌙" onclick="pickEmoji(this)">🌙</button>
+                <button class="ep-btn" data-emoji="🎮" onclick="pickEmoji(this)">🎮</button>
+                <button class="ep-btn" data-emoji="🌻" onclick="pickEmoji(this)">🌻</button>
+                <button class="ep-btn" data-emoji="🐱" onclick="pickEmoji(this)">🐱</button>
+                <button class="ep-btn" data-emoji="🏆" onclick="pickEmoji(this)">🏆</button>
+                <button class="ep-btn" data-emoji="🎨" onclick="pickEmoji(this)">🎨</button>
+            </div>
+            <textarea class="form-textarea-m" id="msg-text" placeholder="Viết lời nhắn của bạn ở đây... 💬"
+                maxlength="200"></textarea>
+            <button class="send-btn" id="send-btn" onclick="sendMessage()">💌 Gửi lời nhắn</button>
+        </div>
+
+        <!-- PINNED MESSAGES -->
+        <p class="pinned-label">📌 Lời nhắn từ ban cán bộ lớp</p>
+        <div class="messages-grid">
+            <div class="msg-card">
+                <div class="msg-avatar" style="background:linear-gradient(135deg,#ff6b9d22,#ff6b9d44)">🌸</div>
+                <div class="msg-name">Huỳnh Phước Sang</div>
+                <div class="msg-role">Lớp trưởng</div>
+                <div class="msg-text">Bốn năm cùng nhau ôn thi, cùng nhau khóc cười — mình sẽ nhớ mãi khoảng thời gian
+                    tuyệt vời này!</div>
+                <div class="msg-quote">"</div>
+            </div>
+            <div class="msg-card">
+                <div class="msg-avatar" style="background:linear-gradient(135deg,#a855f722,#a855f744)">⭐</div>
+                <div class="msg-name">Hồ Trương Thủy Như Ý</div>
+                <div class="msg-role">Lớp phó học tập</div>
+                <div class="msg-text">Cảm ơn cả lớp đã luôn cùng nhau vượt qua những lúc khó khăn. Cấp 3 mình vẫn phải
+                    chơi chung nha! 🔥</div>
+                <div class="msg-quote">"</div>
+            </div>
+            <div class="msg-card">
+                <div class="msg-avatar" style="background:linear-gradient(135deg,#60a5fa22,#60a5fa44)">🎵</div>
+                <div class="msg-name">Võ Ngọc Tường Linh</div>
+                <div class="msg-role">Tổ trưởng tổ 3</div>
+                <div class="msg-text">Nhớ nhất là những buổi văn nghệ tập cùng nhau đến tối mịt — mệt nhưng vui không tả
+                    được! 😂</div>
+                <div class="msg-quote">"</div>
+            </div>
+        </div>
+
+        <!-- DYNAMIC MESSAGES -->
+        <p class="section-sep" id="dynamic-label" style="display:none">💬 Lời nhắn từ cả lớp</p>
+        <div class="messages-grid" id="dynamic-grid">
+            <div class="msg-empty">⏳ Đang tải lời nhắn...</div>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ── FIREBASE ──────────────────────────────────────────────── -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp }
+            from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyANeTUjAC_TIzj5iTBZTTUvnBYOEnQ2CI4",
+            authDomain: "ky-niem-lop-93.firebaseapp.com",
+            projectId: "ky-niem-lop-93",
+            storageBucket: "ky-niem-lop-93.firebasestorage.app",
+            messagingSenderId: "881665140362",
+            appId: "1:881665140362:web:f26bee053ab0da663c2f73"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ── Toast ────────────────────────────────────────────────
+        function toast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            setTimeout(() => el.classList.remove("show"), 3000);
+        }
+
+        // ── Emoji picker ─────────────────────────────────────────
+        window.pickEmoji = function (btn) {
+            document.querySelectorAll(".ep-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+        };
+
+        // ── Avatar bg map ────────────────────────────────────────
+        const AVATAR_BG = {
+            "🌸": "linear-gradient(135deg,#ff6b9d22,#ff6b9d44)",
+            "⭐": "linear-gradient(135deg,#a855f722,#a855f744)",
+            "🎵": "linear-gradient(135deg,#60a5fa22,#60a5fa44)",
+            "🦋": "linear-gradient(135deg,#34d39922,#34d39944)",
+            "🌙": "linear-gradient(135deg,#f59e0b22,#f59e0b44)",
+            "🎮": "linear-gradient(135deg,#ef444422,#ef444444)",
+            "🌻": "linear-gradient(135deg,#fbbf2422,#fbbf2444)",
+            "🐱": "linear-gradient(135deg,#e879f922,#e879f944)",
+            "🏆": "linear-gradient(135deg,#f9731622,#f9731644)",
+            "🎨": "linear-gradient(135deg,#06b6d422,#06b6d444)",
+        };
+
+        // ── Send message ─────────────────────────────────────────
+        window.sendMessage = async function () {
+            const name = document.getElementById("msg-name").value.trim();
+            const role = document.getElementById("msg-role").value.trim();
+            const text = document.getElementById("msg-text").value.trim();
+            const avatar = document.querySelector(".ep-btn.active")?.dataset.emoji || "🌸";
+            const btn = document.getElementById("send-btn");
+
+            if (!name) { toast("⚠️ Nhập tên của bạn nhé!"); return; }
+            if (!text) { toast("⚠️ Viết lời nhắn trước đã!"); return; }
+
+            btn.disabled = true;
+            btn.textContent = "⏳ Đang gửi...";
+
+            try {
+                await addDoc(collection(db, "messages"), {
+                    name, role: role || "Học sinh", text, avatar,
+                    createdAt: serverTimestamp()
+                });
+                toast("💌 Đã gửi lời nhắn!");
+                document.getElementById("msg-name").value = "";
+                document.getElementById("msg-role").value = "";
+                document.getElementById("msg-text").value = "";
+                loadMessages();
+            } catch (e) {
+                console.error(e);
+                toast("❌ Gửi thất bại: " + e.message);
+            }
+
+            btn.disabled = false;
+            btn.textContent = "💌 Gửi lời nhắn";
+        };
+
+        // ── Load messages ────────────────────────────────────────
+        async function loadMessages() {
+            const grid = document.getElementById("dynamic-grid");
+            const label = document.getElementById("dynamic-label");
+            grid.innerHTML = "";
+
+            try {
+                const snap = await getDocs(query(collection(db, "messages"), orderBy("createdAt", "desc")));
+
+                if (snap.empty) {
+                    grid.innerHTML = '<div class="msg-empty">Chưa có lời nhắn nào — hãy là người đầu tiên! 🌸</div>';
+                    label.style.display = "none";
+                    return;
+                }
+
+                label.style.display = "block";
+                snap.forEach(doc => {
+                    const { name, role, text, avatar } = doc.data();
+                    const bg = AVATAR_BG[avatar] || AVATAR_BG["🌸"];
+                    const div = document.createElement("div");
+                    div.className = "msg-card msg-card-dyn";
+                    div.innerHTML = `
+                        <div class="msg-avatar" style="background:${bg}">${avatar}</div>
+                        <div class="msg-name">${name}</div>
+                        <div class="msg-role">${role}</div>
+                        <div class="msg-text">${text}</div>
+                        <div class="msg-quote">"</div>`;
+                    grid.appendChild(div);
+                });
+            } catch (e) {
+                console.error(e);
+                grid.innerHTML = '<div class="msg-empty">❌ Không tải được lời nhắn.</div>';
+            }
+        }
+
+        loadMessages();
+    </script>
+
+</body>
+
+</html>

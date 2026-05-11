@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <title>Kỷ Niệm Cuối Cấp 2 🎓</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Quicksand:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="color.css">
+    <style>
+        /* ── 2 FEATURE CARDS ─────────────────────────────────────── */
+        .features-section {
+            padding: 0 20px 60px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .features-title {
+            text-align: center;
+            font-family: 'Baloo 2', cursive;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 28px;
+            color: var(--text, #fff);
+            opacity: 0.85;
+        }
+
+        .feature-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .feature-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) and (min-width: 701px) {
+            .feature-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 36px 24px;
+            border-radius: 28px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.22s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .feature-card:active {
+            transform: scale(0.97);
+        }
+
+        .feature-card.album {
+            background: linear-gradient(145deg, #1a1040, #2d1b69);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.25);
+        }
+
+        .feature-card.messages {
+            background: linear-gradient(145deg, #1a0a2e, #3b1060);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.2);
+        }
+
+        /* shimmer line on top */
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: 99px;
+        }
+
+        .feature-card.album::before {
+            background: linear-gradient(90deg, transparent, #a855f7, transparent);
+        }
+
+        .feature-card.messages::before {
+            background: linear-gradient(90deg, transparent, #ec4899, transparent);
+        }
+
+        .feature-card.vote {
+            background: linear-gradient(145deg, #1a1000, #3b2800);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            box-shadow: 0 8px 32px rgba(245, 158, 11, 0.15);
+        }
+
+        .feature-card.vote::before {
+            background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+        }
+
+        .fc-icon {
+            font-size: 52px;
+            line-height: 1;
+            filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.15));
+        }
+
+        .fc-label {
+            font-family: 'Baloo 2', cursive;
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+        }
+
+        .fc-sub {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.55);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .fc-arrow {
+            font-size: 20px;
+            opacity: 0.5;
+            margin-top: 4px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .feature-card:hover .fc-arrow {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#hero">🏠 Trang chủ</a>
+        <a href="#countdown">⏰ Đếm ngược</a>
+        <a href="album.html">📷 Album</a>
+        <a href="messages.html">💌 Lời nhắn</a>
+        <a href="vote.html">🏆 Bình chọn</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-badge">✨ Lớp 9/3 • 2022 – 2026</div>
+        <h1 class="hero-title">Kỷ Niệm Cuối Cấp 💜</h1>
+        <p class="hero-sub">bốn năm cùng nhau — những kỷ niệm mãi không phai 🌸</p>
+
+        <div class="hero-photo-frame float">
+            <div class="photo-placeholder" id="photo-placeholder">
+                <p>Ảnh lớp của chúng mình</p>
+                <button class="upload-btn" onclick="document.getElementById('class-photo').click()">📷 Thêm ảnh
+                    lớp</button>
+            </div>
+            <img id="photo-display" alt="Ảnh lớp" />
+            <input type="file" id="class-photo" accept="image/*" onchange="showPhoto(event)">
+        </div>
+    </section>
+
+    <div class="divider">· · · ✦ · · ·</div>
+
+    <!-- FEATURE CARDS -->
+    <section class="features-section">
+        <p class="features-title">✨ Khám phá thêm</p>
+        <div class="feature-cards">
+
+            <a href="album.html" class="feature-card album">
+                <div class="fc-icon">📷</div>
+                <div class="fc-label">Album Kỷ Niệm</div>
+                <div class="fc-sub">Ảnh &amp; video<br>của cả lớp mình</div>
+                <div class="fc-arrow">→</div>
+            </a>
+
+            <a href="messages.html" class="feature-card messages">
+                <div class="fc-icon">💌</div>
+                <div class="fc-label">Lời Nhắn</div>
+                <div class="fc-sub">Nhắn gửi đến<br>bạn bè và thầy cô</div>
+                <div class="fc-arrow">→</div>
+            </a>
+
+            <a href="vote.html" class="feature-card vote">
+                <div class="fc-icon">🏆</div>
+                <div class="fc-label">Bình Chọn</div>
+                <div class="fc-sub">Danh hiệu<br>của cả lớp</div>
+                <div class="fc-arrow">→</div>
+            </a>
+
+        </div>
+    </section>
+
+    <div class="divider">· · · ✦ · · ·</div>
+
+    <!-- COUNTDOWN -->
+    <section class="section" id="countdown">
+        <h2 class="section-title">⏰ Đếm ngược <span>Tốt nghiệp</span></h2>
+        <div class="countdown-grid">
+            <div class="count-box">
+                <div class="count-num" id="cd-days">00</div>
+                <div class="count-label">Ngày</div>
+            </div>
+            <div class="count-box">
+                <div class="count-num" id="cd-hours">00</div>
+                <div class="count-label">Giờ</div>
+            </div>
+            <div class="count-box">
+                <div class="count-num" id="cd-mins">00</div>
+                <div class="count-label">Phút</div>
+            </div>
+            <div class="count-box">
+                <div class="count-num" id="cd-secs">00</div>
+                <div class="count-label">Giây</div>
+            </div>
+        </div>
+        <p class="target-info">
+            🎓 Ngày tốt nghiệp:
+            <input type="date" id="grad-date" onchange="updateCountdown()" />
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="hearts">💜 🌸 ✨ 🌸 💜</div>
+        <p>Lớp 9/3 — Mãi trong tim nhau</p>
+        <p style="margin-top:4px;font-size:12px;opacity:0.6">Được làm bằng ❤️ bởi cả lớp</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
